@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-lg w-full bg-white p-8 rounded-2xl shadow-lg">
+    <div class="flex flex-col items-center">
+      <img src="{{ request.user.profile_image.url }}" alt="Profile" class="w-32 h-32 rounded-full mb-4 border-4 border-indigo-500">
+      <h2 class="text-2xl font-bold text-indigo-600 mb-2">{{ request.user.get_full_name }}</h2>
+      <p class="text-gray-500 mb-1"><strong>Email:</strong> {{ request.user.email }}</p>
+      <p class="text-gray-500 mb-1"><strong>Phone:</strong> {{ request.user.phone_number }}</p>
+      <p class="text-gray-500 text-center mb-4">{{ request.user.bio|default:"No bio available" }}</p>
+      <div class="flex gap-3 mt-4">
+        <a href="{% url 'edit-profile' %}" class="flex-1 text-center bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition font-medium shadow-sm">
+          Edit Profile
+        </a>
+        <a href="{% url 'change-password' %}" class="flex-1 text-center bg-gray-600 text-white py-2 rounded-lg hover:bg-gray-700 transition font-medium shadow-sm">
+          Change Password
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

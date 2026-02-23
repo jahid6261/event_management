@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">
+  {% if object %}Edit Event{% else %}Add New Event{% endif %}
+</h2>
+
+<form method="post" enctype="multipart/form-data" class="space-y-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  
+  <label for="images" class="block font-semibold">Upload Event Images:</label>
+  <input type="file" name="images" multiple class="border p-2 rounded w-full">
+  
+  <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Save</button>
+  <a href="{% url 'event-list' %}" class="bg-gray-400 text-white px-4 py-2 rounded">Cancel</a>
+</form>
+{% endblock %}

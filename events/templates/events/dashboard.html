@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-6 text-center">🎯 Organizer Dashboard</h1>
+
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div class="bg-blue-500 text-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold">Total Events</h2>
+      <p class="text-2xl font-bold">{{ total_events }}</p>
+    </div>
+    <div class="bg-green-500 text-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold">Upcoming Events</h2>
+      <p class="text-2xl font-bold">{{ upcoming_events }}</p>
+    </div>
+    <div class="bg-yellow-500 text-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold">Past Events</h2>
+      <p class="text-2xl font-bold">{{ past_events }}</p>
+    </div>
+    <div class="bg-purple-500 text-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold">Total Participants</h2>
+      <p class="text-2xl font-bold">{{ total_participants }}</p>
+    </div>
+  </div>
+
+  <!-- Today's Events -->
+  <h2 class="text-2xl font-bold mb-3">📅 Today's Events</h2>
+  {% if todays_events %}
+  <table class="min-w-full border border-gray-300 bg-white shadow rounded">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="py-2 px-4 text-left">Name</th>
+        <th class="py-2 px-4 text-left">Time</th>
+        <th class="py-2 px-4 text-left">Location</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for event in todays_events %}
+      <tr class="border-b">
+        <td class="py-2 px-4">{{ event.name }}</td>
+        <td class="py-2 px-4">{{ event.time }}</td>
+        <td class="py-2 px-4">{{ event.location }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="text-gray-600">No events scheduled for today.</p>
+  {% endif %}
+</div>
+{% endblock %}

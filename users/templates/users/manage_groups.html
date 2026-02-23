@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Manage Groups{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-12 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-center text-indigo-700 mb-6">👑 Manage Groups</h2>
+    <p class="text-gray-500 text-center mb-10">Admin can create, update, delete groups and manage participants.</p>
+
+    <!-- Create Group Form -->
+    <div class="bg-white shadow-md rounded-2xl p-6 mb-8">
+      <h3 class="text-xl font-semibold mb-4">Create New Group</h3>
+      <form method="POST" class="flex gap-4">
+        {% csrf_token %}
+        <input type="text" name="group_name" placeholder="Group Name"
+               class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg">Create</button>
+      </form>
+    </div>
+
+    <!-- Existing Groups List -->
+    <div class="bg-white shadow-md rounded-2xl p-6 mb-8">
+      <h3 class="text-xl font-semibold mb-4">Existing Groups</h3>
+      <ul class="divide-y divide-gray-200">
+        {% for group in groups %}
+          <li class="flex justify-between items-center py-2">
+            <span>{{ group.name }}</span>
+            <div class="flex gap-2">
+              <a href="{% url 'edit-group' group.id %}" class="text-blue-600 hover:underline">Edit</a>
+              <a href="{% url 'delete-group' group.id %}" class="text-red-600 hover:underline">Delete</a>
+            </div>
+          </li>
+        {% empty %}
+          <li class="text-gray-400 py-2 text-center">No groups created yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Participants List -->
+    <div class="bg-white shadow-md rounded-2xl p-6">
+      <h3 class="text-xl font-semibold mb-4">Participants</h3>
+      <ul class="divide-y divide-gray-200">
+        {% for user in participants %}
+          <li class="flex justify-between items-center py-2">
+            <span>{{ user.username }} ({{ user.email }})</span>
+            <a href="{% url 'delete-participant' user.id %}" class="text-red-600 hover:underline">Delete</a>
+          </li>
+        {% empty %}
+          <li class="text-gray-400 py-2 text-center">No participants found.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

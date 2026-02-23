@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-4">Categories</h1>
+  <a href="{% url 'category-create' %}" class="bg-blue-500 text-white px-4 py-2 rounded">+ Add Category</a>
+
+  <table class="min-w-full mt-6 border border-gray-200">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="py-2 px-4">Name</th>
+        <th class="py-2 px-4">Description</th>
+   
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in categories %}
+      <tr class="border-b">
+        <td class="py-2 px-4">{{ c.name }}</td>
+        <td class="py-2 px-4">{{ c.description }}</td>
+        <td class="py-2 px-4">
+          <a href="{% url 'category-update' c.id %}" class="text-yellow-500">Edit</a> |
+          <a href="{% url 'category-delete' c.id %}" class="text-red-500">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

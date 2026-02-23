@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Event Management{% endblock %}</title>
+        <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> 
+</head>
+<body class="bg-gray-300">
+<nav class="bg-gray-600 text-white p-4">
+  <div class="container mx-auto flex justify-between items-center">
+    
+    <!-- Left links -->
+    <div class="flex space-x-4 items-center">
+      <a href="{% url 'dashboard' %}" class="font-bold px-3 py-2 rounded hover:bg-red-500">Dashboard</a>
+      <a href="{% url 'event-list' %}" class="px-3 py-2 rounded hover:bg-red-400">Events</a>
+      <a href="{% url 'participant-list' %}" class="px-3 py-2 rounded hover:bg-red-400">Participants</a>
+      <a href="{% url 'category-list' %}" class="px-3 py-2 rounded hover:bg-red-400">Categories</a>
+    </div>
+
+    <!-- Right links -->
+    <div class="flex space-x-4 items-center">
+      {% if user.is_authenticated %}
+        <!-- Dropdown for logged in user -->
+        <div class="relative group">
+          <button class="px-3 py-2 rounded hover:bg-red-500 flex items-center">
+            {{ user.username }}
+            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                 xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <!-- Dropdown menu -->
+          <div class="absolute right-0 mt-2 w-52 bg-white text-gray-800 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-50">
+            <a href="{% url 'profile' %}" class="block px-4 py-2 hover:bg-gray-200">Profile</a>
+            <a href="{% url 'edit-profile' %}" class="block px-4 py-2 hover:bg-gray-200">Edit Profile</a>
+            <a href="{% url 'change-password' %}" class="block px-4 py-2 hover:bg-gray-200">Change Password</a>
+            <form method="POST" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit" class="w-full text-left px-4 py-2 hover:bg-gray-200">Logout</button>
+</form>
+          </div>
+        </div>
+      {% else %}
+        <!-- Login / Register for guests -->
+         <a href="{% url 'login' %}" class="px-3 py-2 bg-blue-500 text-white rounded hover:bg-red-600">
+  Login
+</a>
+
+  
+        <a href="{% url 'register' %}" class="px-3 py-2 bg-blue-500 text-white rounded hover:bg-red-500">Sign Up</a>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>
+
+
+    <div class="container mx-auto mt-6">
+        {% block content %}{% endblock %}
+    </div>
+
+        <!-- Footer -->
+           <footer class="bg-gray-800 text-white py-12">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-wrap justify-between">
+          <div class="w-full md:w-1/4 mb-8 md:mb-0">
+            <h3 class="text-lg font-semibold mb-4">Event Syestem</h3>
+            <p class="text-gray-400">
+              Empowering teams with efficient Event Management Syestem solutions.
+            </p>
+          </div>
+          <div class="w-full md:w-1/4 mb-8 md:mb-0">
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="text-gray-400 space-y-2">
+              <li><a href="#" class="hover:text-white">Home</a></li>
+              <li><a href="#" class="hover:text-white">Dashboard</a></li>
+              <li><a href="#" class="hover:text-white">Event</a></li>
+              <li><a href="#" class="hover:text-white">Categories</a></li>
+              <li><a href="#" class="hover:text-white">Participants</a></li>
+            </ul>
+          </div>
+          <div class="w-full md:w-1/4 mb-8 md:mb-0">
+            <h4 class="text-lg font-semibold mb-4">Connect</h4>
+            <ul class="text-gray-400 space-y-2">
+              <li><a href="#" class="hover:text-white">Twitter</a></li>
+              <li><a href="#" class="hover:text-white">LinkedIn</a></li>
+              <li><a href="#" class="hover:text-white">Github</a></li>
+              <li><a href="#" class="hover:text-white">Email</a></li>
+            </ul>
+          </div>
+          <div class="w-full md:w-1/4">
+            <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+            <form class="flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="w-full px-3 py-2 text-gray-700 bg-gray-200 rounded-l-md focus:outline-none"
+                required
+              />
+              <button
+                type="submit"
+                class="bg-blue-500 text-white px-4 py-2 rounded-r-md hover:bg-blue-600 transition duration-300"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-12 pt-8 text-sm text-center text-gray-400"
+        >
+          &copy; 2025 Event Management Syestem. All rights reserved.
+        </div>
+      </div>
+    </footer>
+   
+</body>
+</html>
